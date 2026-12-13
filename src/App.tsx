@@ -201,15 +201,29 @@ export default function App() {
     };
   }, [flushPendingStudySave]);
 
-  // Apply theme to document root (Tailwind v4 .dark + data-theme)
+  // Apply theme to document root (Tailwind v4 .dark + data-theme + iPadOS theme-color)
   useEffect(() => {
     const root = document.documentElement;
     root.setAttribute('data-theme', settings.theme);
+    root.style.colorScheme = settings.theme === 'dark' ? 'dark' : 'light';
     if (settings.theme === 'dark') {
       root.classList.add('dark');
     } else {
       root.classList.remove('dark');
     }
+    const themeChromeHex =
+      settings.theme === 'dark'
+        ? '#0a0c10'
+        : settings.theme === 'light'
+          ? '#e8ecf1'
+          : '#e9e5dc';
+    let metaTheme = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (!metaTheme) {
+      metaTheme = document.createElement('meta');
+      metaTheme.name = 'theme-color';
+      document.head.appendChild(metaTheme);
+    }
+    metaTheme.content = themeChromeHex;
     saveAppSettings(settings);
   }, [settings]);
 

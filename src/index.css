@@ -94,6 +94,10 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  html {
+    background-color: var(--bg-chrome);
+  }
+
   h1,
   h2,
   h3,

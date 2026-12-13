@@ -212,6 +212,10 @@ export const SubjectRulesEditorModal: React.FC<SubjectRulesEditorModalProps> = (
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/50"
+      style={{
+        paddingTop: 'max(0.5rem, env(safe-area-inset-top, 0px))',
+        paddingBottom: 'max(0.5rem, env(safe-area-inset-bottom, 0px))',
+      }}
       onClick={onClose}
     >
       <div

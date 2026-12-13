@@ -228,7 +228,13 @@ export const WorkspaceTopChrome: React.FC<WorkspaceTopChromeProps> = ({
   };
 
   return (
-    <header className="shrink-0 w-full select-none z-40">
+    <header
+      className="shrink-0 w-full select-none z-40"
+      style={{
+        backgroundColor: 'var(--bg-chrome)',
+        paddingTop: 'env(safe-area-inset-top, 0px)',
+      }}
+    >
       {/* Hidden quick-import input for the "+" tab button */}
       <input
         ref={fileInputRef}
@@ -250,7 +256,8 @@ export const WorkspaceTopChrome: React.FC<WorkspaceTopChromeProps> = ({
         style={{
           backgroundColor: 'var(--bg-chrome)',
           borderColor: 'var(--border-hairline)',
-          paddingTop: 'env(safe-area-inset-top, 0px)',
+          paddingLeft: 'env(safe-area-inset-left, 0px)',
+          paddingRight: 'env(safe-area-inset-right, 0px)',
         }}
       >
         {/* 19-Subject Shelf & Library Trigger */}
