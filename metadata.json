@@ -1,0 +1,8 @@
+{
+  "name": "FolioMed",
+  "description": "Local-first medical revision workbook reader and active recall study studio for iPadOS and desktop with Active Space ink, occlusion tapes, high-yield sweep, flashcards, and NEET PG vignettes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

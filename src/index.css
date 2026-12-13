@@ -1,0 +1,224 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root,
+  [data-theme="paper"] {
+    --bg-chrome: #e9e5dc;
+    --bg-toolbar: #efece5;
+    --bg-canvas: #e6e2d8;
+    --bg-surface: #f7f5f0;
+    --bg-surface-muted: #efece5;
+    --bg-paper-sheet: #fdfbf7;
+    --bg-glass: rgba(247, 245, 240, 0.94);
+    --bg-glass-strong: rgba(247, 245, 240, 0.98);
+    --border-hairline: #d4cfc3;
+    --border-strong: #bdb6a7;
+    --text-primary: #1f1d19;
+    --text-secondary: #4e4a42;
+    --text-muted: #787266;
+    --accent: #1e4d8c;
+    --accent-hover: #173e73;
+    --accent-soft: #dce8f8;
+    --accent-ink: #ffffff;
+    --hy-crimson: #b91c1c;
+    --hy-amber: #b45309;
+    --hy-emerald: #047857;
+    --page-shadow: 0 1px 4px rgba(31, 29, 25, 0.08), 0 0 0 1px rgba(31, 29, 25, 0.07);
+    --dock-shadow: 0 6px 20px rgba(31, 29, 25, 0.12);
+  }
+
+  [data-theme="light"] {
+    --bg-chrome: #e8ecf1;
+    --bg-toolbar: #f3f5f8;
+    --bg-canvas: #ebeff4;
+    --bg-surface: #ffffff;
+    --bg-surface-muted: #f4f6f9;
+    --bg-paper-sheet: #ffffff;
+    --bg-glass: rgba(255, 255, 255, 0.94);
+    --bg-glass-strong: rgba(255, 255, 255, 0.98);
+    --border-hairline: #d6dde6;
+    --border-strong: #bac5d4;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --accent: #1d4ed8;
+    --accent-hover: #1e40af;
+    --accent-soft: #dbeafe;
+    --accent-ink: #ffffff;
+    --hy-crimson: #dc2626;
+    --hy-amber: #d97706;
+    --hy-emerald: #059669;
+    --page-shadow: 0 1px 6px rgba(15, 23, 42, 0.09), 0 0 0 1px rgba(15, 23, 42, 0.07);
+    --dock-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+  }
+
+  [data-theme="dark"] {
+    --bg-chrome: #0a0c10;
+    --bg-toolbar: #12151c;
+    --bg-canvas: #000000;
+    --bg-surface: #141820;
+    --bg-surface-muted: #1b202b;
+    --bg-paper-sheet: #12151c;
+    --bg-glass: rgba(18, 21, 28, 0.94);
+    --bg-glass-strong: rgba(18, 21, 28, 0.98);
+    --border-hairline: #272d3b;
+    --border-strong: #3b4458;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #8b96a8;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-soft: rgba(59, 130, 246, 0.22);
+    --accent-ink: #ffffff;
+    --hy-crimson: #f87171;
+    --hy-amber: #fbbf24;
+    --hy-emerald: #34d399;
+    --page-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 8px 28px rgba(0, 0, 0, 0.85);
+    --dock-shadow: 0 10px 30px rgba(0, 0, 0, 0.85);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    height: 100dvh;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .font-mono {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.metro-glass {
+  background: var(--bg-glass);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--dock-shadow);
+}
+
+.metro-surface {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+}
+
+.metro-drawer {
+  background: var(--bg-surface);
+  border-color: var(--border-hairline);
+}
+
+/* Tactile square architectural toolbar buttons modeled after Key-to-Study */
+.kts-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  min-width: 30px;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  color: var(--text-primary);
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+  cursor: pointer;
+}
+
+.kts-icon-btn:hover:not(:disabled) {
+  background-color: rgba(31, 29, 25, 0.06);
+}
+
+[data-theme="dark"] .kts-icon-btn:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.kts-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.kts-icon-btn-active {
+  background-color: var(--accent-soft) !important;
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+}
+
+.kts-row-btn {
+  height: 24px;
+  padding: 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 2px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-toolbar);
+  color: var(--text-primary);
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+  cursor: pointer;
+}
+
+.kts-row-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+/* OLED PDF canvas optical adaptation without destroying red capsule cues */
+[data-theme="dark"] .pdf-canvas-oled {
+  filter: invert(0.92) hue-rotate(180deg) contrast(1.06);
+}
+
+[data-theme="paper"] .pdf-canvas-paper {
+  filter: sepia(0.06) contrast(0.99) brightness(0.99);
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+}
+
+.katex-display {
+  margin: 0.45em 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

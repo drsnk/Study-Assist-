@@ -1,0 +1,202 @@
+{
+  "id": "pharmacology",
+  "name": "Pharmacology",
+  "shortName": "Pharma",
+  "category": "para-clinical",
+  "tier": 2,
+  "dailyWeightPct": 35,
+  "examQuestionsTarget": 16,
+  "primaryMode": "tables",
+  "sprintEligible": false,
+  "signatures": [
+    "pharmacokinetics",
+    "auc",
+    "vd",
+    "cyp450",
+    "autonomic",
+    "doc",
+    "adverse effects",
+    "bioavailability",
+    "half-life",
+    "dose-response",
+    "antagonist",
+    "agonist",
+    "first-order",
+    "zero-order",
+    "pharmacology",
+    "antidote",
+    "cholinergic",
+    "adrenergic"
+  ],
+  "logicSummary": "KaTeX PK/PD equations, drug class comparison tables, DOC, c/i, antidotes & signature s/e",
+  "aiDirective": "Focus on Pharmacology (Tier 2): Extract PK/PD equations in LaTeX ($V_d$, $CL$, $t_{1/2}$, Loading/Maintenance Dose), convert multi-column drug class comparisons into Table Drills, and prioritize Drug of Choice (DOC), Contraindications (c/i), Antidotes, CYP450 inducers/inhibitors, and signature Side Effects (s/e) as atomic Q&A cards.",
+  "tableColumns": ["Drug / Class", "Mechanism / DOC", "Signature s/e, c/i & Antidote"],
+  "drillFocusAreas": [
+    "Drug of Choice (DOC) for clinical emergencies & infections",
+    "Absolute Contraindications (c/i) & pregnancy category traps",
+    "Signature Adverse Effects (s/e) & Specific Antidotes",
+    "PK/PD formulas (Vd, CL, t1/2, Loading vs. Maintenance Dose)",
+    "CYP450 enzyme inducers vs. inhibitors & autonomic drug tables"
+  ],
+  "topicRules": [
+    {
+      "id": "pharm-doc",
+      "name": "Drug of Choice (DOC)",
+      "category": "DOC",
+      "priority": "must-know",
+      "keywords": [
+        "drug of choice",
+        "first-line drug",
+        "first line drug",
+        "preferred drug",
+        "toc",
+        "doc for",
+        "doc in",
+        "doc:"
+      ],
+      "patterns": [
+        "\\bDOC\\b",
+        "\\bdrug\\s+of\\s+choice\\b"
+      ],
+      "questionAngle": "Highest-yield single-best-answer NEET PG question: asks the Drug of Choice for a specific condition or population.",
+      "cardTemplate": "What is the Drug of Choice (DOC) highlighted in: {{term}}?",
+      "autoTapeHint": true
+    },
+    {
+      "id": "pharm-ci",
+      "name": "Contraindications (c/i)",
+      "category": "Contraindications",
+      "priority": "must-know",
+      "keywords": [
+        "contraindicated",
+        "contraindication",
+        "avoid in",
+        "never give",
+        "teratogenic",
+        "pregnancy",
+        "g6pd deficiency",
+        "bilateral renal artery stenosis",
+        "asthma",
+        "pheochromocytoma"
+      ],
+      "patterns": [
+        "\\bc\\s*/\\s*i\\b",
+        "\\bcontraindicat(ed|ion)\\b"
+      ],
+      "questionAngle": "Tests dangerous prescribing traps (e.g., ACEi in pregnancy/bilateral RAS, beta-blockers in Prinzmetal/asthma).",
+      "cardTemplate": "Why is this drug contraindicated (c/i) in {{term}}?",
+      "autoTapeHint": true
+    },
+    {
+      "id": "pharm-se-antidote",
+      "name": "Signature Side Effects & Antidotes",
+      "category": "s/e & Antidotes",
+      "priority": "must-know",
+      "keywords": [
+        "side effect",
+        "adverse effect",
+        "toxicity",
+        "antidote",
+        "n-acetylcysteine",
+        "flumazenil",
+        "naloxone",
+        "atropine",
+        "pralidoxime",
+        "protamine",
+        "idarucizumab",
+        "andexanet",
+        "fomepizole",
+        "deferoxamine",
+        "digibind",
+        "glucagon",
+        "methylene blue",
+        "red man syndrome",
+        "gray baby",
+        "cinchonism",
+        "gynecomastia",
+        "gingival hyperplasia",
+        "tendon rupture",
+        "ototoxicity",
+        "nephrotoxicity",
+        "torsades"
+      ],
+      "patterns": [
+        "\\bs\\s*/\\s*e\\b",
+        "\\bantidote\\b"
+      ],
+      "questionAngle": "Classic NEET PG pair: identifies offending drug from signature toxicity or asks the exact reversing antidote.",
+      "cardTemplate": "Identify the offending drug / specific antidote for {{term}}.",
+      "autoTapeHint": true
+    },
+    {
+      "id": "pharm-pkpd-formulas",
+      "name": "PK/PD Formulas & Kinetics",
+      "category": "PK/PD Formulas",
+      "priority": "high-yield",
+      "keywords": [
+        "volume of distribution",
+        "loading dose",
+        "maintenance dose",
+        "clearance",
+        "half-life",
+        "bioavailability",
+        "auc",
+        "first-order",
+        "zero-order",
+        "steady state",
+        "therapeutic index",
+        "potency",
+        "efficacy",
+        "ec50",
+        "kd",
+        "partial agonist",
+        "competitive antagonist",
+        "michaelis",
+        "first-pass"
+      ],
+      "patterns": [
+        "\\b(Vd|V_d|CL|t1/2|t_\\{1/2\\}|AUC|LD|MD|Css)\\b",
+        "\\b0\\.693\\b"
+      ],
+      "questionAngle": "Tests numerical PK calculations (Loading Dose = Vd × Css / F, t1/2 = 0.693 × Vd / CL) and zero-order drugs (PEA).",
+      "cardTemplate": "Write the PK/PD equation and clinical rule for {{term}}.",
+      "autoTapeHint": true
+    },
+    {
+      "id": "pharm-cyp-ans",
+      "name": "CYP450 Interactions & ANS Receptors",
+      "category": "CYP & ANS",
+      "priority": "high-yield",
+      "keywords": [
+        "cyp450",
+        "enzyme inducer",
+        "enzyme inhibitor",
+        "rifampicin",
+        "phenytoin",
+        "carbamazepine",
+        "ketoconazole",
+        "ritonavir",
+        "erythromycin",
+        "ciprofloxacin",
+        "grapefruit",
+        "muscarinic",
+        "nicotinic",
+        "alpha-1",
+        "alpha-2",
+        "beta-1",
+        "beta-2",
+        "dale's vasomotor reversal",
+        "prazosin",
+        "propranolol",
+        "physostigmine",
+        "neostigmine"
+      ],
+      "patterns": [
+        "\\bCYP\\d[A-Z]\\d\\b"
+      ],
+      "questionAngle": "Tests drug-drug interactions via CYP induction/inhibition and autonomic receptor selectivity.",
+      "cardTemplate": "Explain the receptor/CYP450 interaction and clinical consequence of {{term}}.",
+      "autoTapeHint": true
+    }
+  ]
+}
